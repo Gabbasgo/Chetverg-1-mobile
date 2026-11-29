@@ -119,3 +119,13 @@ form{width:28.8rem;margin:0 auto;text-align:left}
 .gr div{flex:var(--w) 1 0;border-radius:1.4rem;overflow:hidden;height:var(--h)}
 .gr div img{width:100%;height:100%;object-fit:cover;display:block}
 .lw{height:var(--h);margin-bottom:1.2rem;overflow:hidden}.lw img{width:100%;height:100%;object-fit:cover;display:block}
+/* Поднимаем текст вверх */
+.btn span {
+  transform: translateY(-2px); /* Крутите от -1px до -3px, пока не станет идеально */
+  line-height: 1;              /* Убираем лишний воздух вокруг строки */
+}
+
+/* Стрелку ставим ровно по центру (относительно самого SVG) */
+.btn svg {
+  transform: translateY(0px);  /* Если стрелка кажется высоко, добавьте 1px или 2px */
+}

@@ -73,7 +73,15 @@
     <input class="fi" type="text" id="nm" name="fi-sender-fullName" placeholder="Имя*" autocomplete="name" autocapitalize="words">
     <input class="fi" type="tel" id="ph" name="fi-sender-phone" placeholder="Телефон*" autocomplete="tel">
     <input class="fi" type="text" name="fi-text-cadastral" placeholder="Кадастровый номер">
-    <label class="att" id="fl"><input type="file" id="fi" name="fi-file-plan" accept="image/*,.pdf,.doc,.docx,.dwg,.dxf,.zip,.rar,.kml,.kmz,.xls,.xlsx,.txt"><span id="fn">Прикрепить план участка</span></label>
+<div class="att" id="fl">
+  <input type="file" id="fi" name="fi-file-plan" accept="image/*,.pdf,.doc,.docx,.dwg,.dxf,.zip,.rar,.kml,.kmz,.xls,.xlsx,.txt">
+
+  <label for="fi">
+    <span id="fn">Прикрепить план участка</span>
+  </label>
+
+  <button type="button" id="fc" aria-label="Удалить файл" hidden>×</button>
+</div>
     <label class="chk" id="ck"><input type="checkbox" id="cb"><span>Я согласен на обработку (передачу)<br>персональных данных</span></label>
     <button class="btn sb" type="submit" id="sb">Получить расчёт</button>
     <p class="hint">Для получения обратной связи достаточно заполнить пункты “Имя” и “Телефон”</p>

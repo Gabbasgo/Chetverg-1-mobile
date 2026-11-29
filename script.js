@@ -112,7 +112,9 @@ $('#f').addEventListener('submit',async e=>{
  const fd=new FormData($('#f'));fd.set('fi-sender-fullName',nm);fd.set('fi-sender-phone',p);if(!$('#fi').files[0])fd.delete('fi-file-plan');
  const sb=$('#sb');sb.disabled=true;sb.textContent='Отправляем…';
  let why='';try{const res=await fetch(FORMINIT,{method:'POST',body:fd,headers:{Accept:'application/json'}});if(!res.ok){why=' (код '+res.status+')';throw 0}
-  $('#f').reset();$('#fl').classList.remove('has');$('#fn').textContent='Прикрепить план участка';sb.textContent='Спасибо, скоро вернёмся!';sb.classList.add('ok');return}
+ $('#f').reset();
+ updateFile();
+ sb.textContent='Спасибо, скоро вернёмся!';sb.classList.add('ok');return}
  catch(err){console.error('Forminit:',err);if(!why)why=' (запрос заблокирован или нет связи)';m.textContent='Не удалось отправить'+why+'. Напишите нам в Telegram или MAX.';m.className='msg on'}
  sb.disabled=false;sb.textContent='Получить расчёт'});
 $('#f').addEventListener('input',()=>{const s=$('#sb');if(s.classList.contains('ok')){s.classList.remove('ok');s.disabled=false;s.textContent='Получить расчёт'}});

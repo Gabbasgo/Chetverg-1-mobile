@@ -38,7 +38,7 @@ h2{font:400 5.2rem/5rem var(--hf);text-transform:uppercase;text-align:center;let
 .tree{flex:none;position:relative;margin:auto -6.4rem 0 -5.3rem;height:14rem;background:var(--o);-webkit-mask:var(--vec) center bottom/100% 100% no-repeat;mask:var(--vec) center bottom/100% 100% no-repeat}
 .tree.gr{background:var(--g);-webkit-mask-image:var(--vec2);mask-image:var(--vec2)}
 .do{min-height:80rem;padding:6.8rem 5.4rem 2rem 5.3rem}
-.do h2{color:var(--o);font-size:5rem;line-height:4.6rem;margin:0 -5.4rem 3.7rem -5.3rem}       
+.do h2{color:var(--o);font-size:4rem;line-height:4.4rem;margin:0 -5.4rem 3.7rem -5.3rem}       
 .do ul{list-style:none;display:grid;gap:2rem}
 .do li{border:0.2rem solid var(--o);border-radius:1.6rem;padding:2rem 2.4rem;text-align:center;font:400 1.4rem/1.8rem 'Montserrat';text-wrap:balance;display:flex;align-items:center;justify-content:center;min-height:8.4rem}
 .do li.f{background:var(--o);font-weight:500}

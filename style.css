@@ -119,3 +119,5 @@ form{width:28.8rem;margin:0 auto;text-align:left}
 .gr div{flex:var(--w) 1 0;border-radius:1.4rem;overflow:hidden;height:var(--h)}
 .gr div img{width:100%;height:100%;object-fit:cover;display:block}
 .lw{height:var(--h);margin-bottom:1.2rem;overflow:hidden}.lw img{width:100%;height:100%;object-fit:cover;display:block}
+.do h2{color:var(--o);font-size:5rem;line-height:4.6rem;margin:0 -5.4rem 3.7rem -5.3rem}
+.work h2{color:var(--g);font-size:5rem;line-height:4.6rem;margin-bottom:3.7rem}

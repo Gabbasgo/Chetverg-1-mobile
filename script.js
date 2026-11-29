@@ -82,7 +82,26 @@ nmEl.addEventListener('input',()=>{
   }
 });
 phEl.addEventListener('input',()=>{const v=phEl.value;if(/[A-Za-zА-Яа-я@_]/.test(v))return;let d=v.replace(/\D/g,'');if(!d){phEl.value='';return}if(d[0]==='7'||d[0]==='8')d=d.slice(1);phEl.value='+7'+d.slice(0,10)});
-$('#fi').onchange=e=>{const f=e.target.files[0];$('#fl').classList.toggle('has',!!f);$('#fn').textContent=f?f.name:'Прикрепить план участка'};
+// Управление прикреплённым файлом
+const fi=$('#fi');
+const fl=$('#fl');
+const fn=$('#fn');
+const fc=$('#fc');
+
+function updateFile(){
+  const file=fi.files[0];
+
+  fl.classList.toggle('has',!!file);
+  fn.textContent=file?file.name:'Прикрепить план участка';
+  fc.hidden=!file;
+}
+
+fi.addEventListener('change',updateFile);
+
+fc.addEventListener('click',()=>{
+  fi.value='';
+  updateFile();
+});
 const flag=(el,ok)=>{el.classList.remove('er');if(!ok){void el.offsetWidth;el.classList.add('er')}return ok};
 $('#cb').onchange=()=>$('#ck').classList.remove('er');
 $('#f').addEventListener('submit',async e=>{

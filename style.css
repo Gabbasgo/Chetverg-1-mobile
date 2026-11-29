@@ -37,7 +37,7 @@ h2{font:400 5.2rem/5rem var(--hf);text-transform:uppercase;text-align:center;let
   min-height:80rem;
   padding:3.5rem 5.85rem 0;
   background:var(--d)}
-.about h2{color:var(--o);font-size:6.2rem;line-height:5.8rem;margin:0 -6.4rem 3rem -5.3rem}
+.about h2{color:var(--o);font-size:6.2rem;line-height:5.8rem;margin:0 -5.85rem 3rem -5.85rem;text-align:center;}
 .about p{font-size:1.4rem;line-height:2.5rem;text-align:justify;margin:0 0 2rem 0;position:relative;z-index:1;font-weight:300;width:100%;}
 .about p b{font-weight:600}
 .about p:last-of-type{margin-bottom:4rem}

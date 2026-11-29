@@ -65,6 +65,22 @@ function upd(){const home=$('#home').classList.contains('on');bk.classList.toggl
 addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);
 // phone → +79171234567
 const phEl=$('#ph');
+// Первая буква имени всегда заглавная
+const nmEl=$('#nm');
+
+nmEl.addEventListener('input',()=>{
+  const pos=nmEl.selectionStart;
+  const before=nmEl.value;
+
+  const after=before.replace(/^(\s*)(\p{L})/u,
+    (_,spaces,letter)=>spaces+letter.toLocaleUpperCase('ru-RU')
+  );
+
+  if(before!==after){
+    nmEl.value=after;
+    nmEl.setSelectionRange(pos,pos);
+  }
+});
 phEl.addEventListener('input',()=>{const v=phEl.value;if(/[A-Za-zА-Яа-я@_]/.test(v))return;let d=v.replace(/\D/g,'');if(!d){phEl.value='';return}if(d[0]==='7'||d[0]==='8')d=d.slice(1);phEl.value='+7'+d.slice(0,10)});
 $('#fi').onchange=e=>{const f=e.target.files[0];$('#fl').classList.toggle('has',!!f);$('#fn').textContent=f?f.name:'Прикрепить план участка'};
 const flag=(el,ok)=>{el.classList.remove('er');if(!ok){void el.offsetWidth;el.classList.add('er')}return ok};

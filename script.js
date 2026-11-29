@@ -35,12 +35,29 @@ function show(){const g=location.hash==='#gallery';$('#home').classList.toggle('
 addEventListener('hashchange',show);
 const toContacts=()=>{if($('#home').classList.contains('on'))$('#contacts').scrollIntoView({behavior:'smooth'});else{location.hash='';setTimeout(()=>$('#contacts').scrollIntoView({behavior:'smooth'}),80)}};
 document.addEventListener('click',e=>{
- const b=e.target.closest('[data-go],[data-ext],.btn,.fab');if(!b)return;
- b.classList.add('pressed');setTimeout(()=>b.classList.remove('pressed'),220);
- if(b.dataset.ext){e.preventDefault();setTimeout(()=>window.open(b.dataset.ext,'_blank','noopener'),200)}
- else if(b.dataset.go){const t=b.dataset.go;setTimeout(()=>{if(t==='#form')$('#form').scrollIntoView({behavior:'smooth'});else{savedY=scrollY;location.hash='gallery'}},200)}
- else if(b.id==='dn')setTimeout(toContacts,200);
- else if(b.id==='bk')setTimeout(()=>{location.hash=''},200)});
+  const b=e.target.closest('[data-go],.btn,.fab');
+  if(!b)return;
+
+  b.classList.add('pressed');
+  setTimeout(()=>b.classList.remove('pressed'),220);
+
+  if(b.dataset.go){
+    const t=b.dataset.go;
+
+    if(t==='#form'){
+      $('#form').scrollIntoView({behavior:'smooth'});
+    }else{
+      savedY=scrollY;
+      location.hash='gallery';
+    }
+  }
+  else if(b.id==='dn'){
+    toContacts();
+  }
+  else if(b.id==='bk'){
+    location.hash='';
+  }
+});
 const dn=$('#dn'),bk=$('#bk');
 function upd(){const home=$('#home').classList.contains('on');bk.classList.toggle('on',!home);
  const ct=$('#contacts').getBoundingClientRect().top;

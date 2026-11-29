@@ -135,3 +135,17 @@ form{width:28.8rem;margin:0 auto;text-align:left}
 .btn svg {
   transform: translateY(0px);  /* Если стрелка кажется высоко, добавьте 1px или 2px */
 }
+/* Заголовок «Чем мы занимаемся?» */
+.do h2{
+  text-align:center;
+}
+
+/* Заголовок «Мы работаем с» */
+.work h2{
+  text-align:center;
+}
+
+/* Заголовок «Портфолио» */
+.pf>h2{
+  text-align:center;
+}

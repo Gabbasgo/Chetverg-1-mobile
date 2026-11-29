@@ -43,7 +43,7 @@
 --hf:'Oswald','Bebas Neue','Montserrat',sans-serif}
 html{font-size:calc(clamp(360px,100vw,430px)/39);scroll-behavior:smooth;background:var(--d);-webkit-text-size-adjust:100%}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-body{font-family:'Montserrat',Arial,sans-serif;color:#fff;background:var(--d);font-size:1.4rem;overflow-x:hidden}
+body{font-family:'Montserrat',sans-serif;color:#fff;background:var(--d);font-size:1.4rem;overflow-x:hidden}
 #app{width:100%;min-width:360px;max-width:430px;margin:0 auto;position:relative;overflow:hidden}
 img{display:block;max-width:100%}
 .view{display:none}.view.on{display:block}

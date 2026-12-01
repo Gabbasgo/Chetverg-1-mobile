@@ -6,7 +6,7 @@ const PROJECTS=[
  {t:'Этнодеревня',s:'Туристическое пространство, д. Шамонино',p:['e1','e2','e3','e4','e5'].map(k=>IMG[k])}];
 /* Галерея: [ширина-доля, высота, фото] */
 const ROWS=[[[201,118,36],[145,118,60]],[[150,118,68],[195,118,64]],[[357,145,66]],[[141,198,38],[205,248,48]],[[357,200,46,1]],[[205,250,58],[141,250,44]],[[357,88,62]],[[175,232,40],[170,232,42]],[[357,275,56]],[[141,200,50],[205,250,54]],[[357,205,52,1]]];
-const FORMINIT='https://forminit.com/f/s1m4qo2qifu';
+const FORMSPREE = 'https://formspree.io/f/xwlodnjn';
 const $=s=>document.querySelector(s),pad=n=>String(n).padStart(2,'0');
 const AR='<svg viewBox="0 0 38 14" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M1 7h36M31 1l6 6-6 6"/></svg>';
 const phrase='ОТ ПЕШЕХОДНЫХ ПОТОКОВ ДО 3Д-ВИЗУАЛИЗАЦИИ';
@@ -82,36 +82,89 @@ nmEl.addEventListener('input',()=>{
   }
 });
 phEl.addEventListener('input',()=>{const v=phEl.value;if(/[A-Za-zА-Яа-я@_]/.test(v))return;let d=v.replace(/\D/g,'');if(!d){phEl.value='';return}if(d[0]==='7'||d[0]==='8')d=d.slice(1);phEl.value='+7'+d.slice(0,10)});
-// Управление прикреплённым файлом
-const fi=$('#fi');
-const fl=$('#fl');
-const fn=$('#fn');
-const fc=$('#fc');
-
-function updateFile(){
-  const file=fi.files[0];
-
-  fl.classList.toggle('has',!!file);
-  fn.textContent=file?file.name:'Прикрепить план участка';
-  fc.hidden=!file;
-}
-
-fi.addEventListener('change',updateFile);
-
-fc.addEventListener('click',()=>{
-  fi.value='';
-  updateFile();
-});
 const flag=(el,ok)=>{el.classList.remove('er');if(!ok){void el.offsetWidth;el.classList.add('er')}return ok};
 $('#cb').onchange=()=>$('#ck').classList.remove('er');
-$('#f').addEventListener('submit',async e=>{
- e.preventDefault();const m=$('#ms');m.className='msg';
- const nm=$('#nm').value.trim(),p=phEl.value.trim(),okP=/^\+7\d{10}$/.test(p)||/^@?[A-Za-z0-9_.\-]{3,}$/.test(p)&&/[A-Za-z@_]/.test(p);
- const r=[flag($('#nm'),nm.length>1),flag(phEl,okP),flag($('#ck'),$('#cb').checked)];
- if(r.includes(false))return;
- const fd=new FormData($('#f'));fd.set('fi-sender-fullName',nm);fd.set('fi-sender-phone',p);if(!$('#fi').files[0])fd.delete('fi-file-plan');
- const sb=$('#sb');sb.disabled=true;sb.textContent='Отправляем…';
- let why='';try{const res=await fetch(FORMINIT,{method:'POST',body:fd,headers:{Accept:'application/json'}});if(!res.ok){why=' (код '+res.status+')';throw 0}
+const emEl = $('#em');
+
+$('#f').addEventListener('submit', async e => {
+  e.preventDefault();
+
+  const m = $('#ms');
+  m.className = 'msg';
+
+  const nm = $('#nm').value.trim();
+  const p = phEl.value.trim();
+  const email = emEl.value.trim();
+
+  const okP =
+    /^\+7\d{10}$/.test(p) ||
+    /^@?[A-Za-z0-9_.\-]{3,}$/.test(p) && /[A-Za-z@_]/.test(p);
+
+  const okEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+
+  const r = [
+    flag($('#nm'), nm.length > 1),
+    flag(phEl, okP),
+    flag(emEl, okEmail),
+    flag($('#ck'), $('#cb').checked)
+  ];
+
+  if (r.includes(false)) return;
+
+  const fd = new FormData($('#f'));
+  fd.set('name', nm);
+  fd.set('phone', p);
+
+  if (email) {
+    fd.set('email', email);
+  } else {
+    fd.delete('email');
+  }
+
+  const sb = $('#sb');
+  sb.disabled = true;
+  sb.textContent = 'Отправляем…';
+
+  let why = '';
+
+  try {
+    const res = await fetch(FORMSPREE, {
+      method: 'POST',
+      body: fd,
+      headers: {
+        Accept: 'application/json'
+      }
+    });
+
+    const result = await res.json().catch(() => ({}));
+
+    if (!res.ok || result.ok === false) {
+      why = ' (код ' + res.status + ')';
+      throw new Error('Formspree error');
+    }
+
+    $('#f').reset();
+
+    sb.textContent = 'Спасибо, скоро вернёмся!';
+    sb.classList.add('ok');
+    return;
+
+  } catch (err) {
+    console.error('Formspree:', err);
+
+    if (!why) {
+      why = ' (запрос заблокирован или нет связи)';
+    }
+
+    m.textContent = 'Не удалось отправить' + why +
+      '. Напишите нам в Telegram или MAX.';
+
+    m.className = 'msg on';
+  }
+
+  sb.disabled = false;
+  sb.textContent = 'Получить расчёт';
+});
  $('#f').reset();
  updateFile();
  sb.textContent='Спасибо, скоро вернёмся!';sb.classList.add('ok');return}

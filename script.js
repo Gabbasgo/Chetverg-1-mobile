@@ -165,10 +165,6 @@ $('#f').addEventListener('submit', async e => {
   sb.disabled = false;
   sb.textContent = 'Получить расчёт';
 });
- $('#f').reset();
- updateFile();
- sb.textContent='Спасибо, скоро вернёмся!';sb.classList.add('ok');return}
- catch(err){console.error('Forminit:',err);if(!why)why=' (запрос заблокирован или нет связи)';m.textContent='Не удалось отправить'+why+'. Напишите нам в Telegram или MAX.';m.className='msg on'}
- sb.disabled=false;sb.textContent='Получить расчёт'});
+
 $('#f').addEventListener('input',()=>{const s=$('#sb');if(s.classList.contains('ok')){s.classList.remove('ok');s.disabled=false;s.textContent='Получить расчёт'}});
 show();
